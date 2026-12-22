@@ -23,6 +23,7 @@ function setUpSignIn(start) {
     $("go").disabled = false;
   };
   f.addEventListener("submit", (ev) => { ev.preventDefault(); go(f.pw.value); });
+  addEventListener("hashchange", () => { if (location.hash.startsWith("#code=")) location.reload(); });   // a link opened while the page is already open
   const invite = /^#code=([\w-]+)$/.exec(location.hash);   // personal link; the code is removed from the address at once
   if (invite) { history.replaceState(null, "", location.pathname); forget(); go(invite[1]); }
   else if (store.token) start().catch(() => { $("msg").textContent = "Could not connect. Please reload."; });
