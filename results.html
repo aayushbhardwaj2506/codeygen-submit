@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jzVnsBnW51BDfjNFOruzNZPoxK+tAsRCw0dXcyThmMs=' 'sha256-BidkQMBka2v4BwUg+1E1r8Gi9xErbLZY3o+RZ5NYDxY='; style-src 'unsafe-inline'; img-src data:; connect-src https:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Results for judges</title>
+<style>
+:root{--ink:#1c2230;--mut:#5d6577;--line:#8a92a3;--bg:#f6f7f9;--card:#fff;--acc:#2457d6;--bad:#a32020;--ok:#17683a}
+@media(prefers-color-scheme:dark){:root{--ink:#e8ebf2;--mut:#a0a8ba;--line:#667085;--bg:#141821;--card:#1c212c;--acc:#7fa4ff;--bad:#ff9a9a;--ok:#7fd6a2}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:32px 20px 64px}h1{margin:0 0 4px;font-size:1.8rem;line-height:1.2}p{margin:8px 0}.mut{color:var(--mut)}
+form{display:grid;gap:18px;margin-top:24px}label{display:grid;gap:4px;font-weight:600}small{font-weight:400;color:var(--mut)}
+input{font:inherit;width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:6px;background:#2457d6;color:#fff;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}a{color:var(--acc)}#msg{color:var(--bad);font-weight:600}#done h2{color:var(--ok);margin:24px 0 4px}#done p{overflow-wrap:anywhere}
+#in{max-width:560px}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+nav button{padding:8px 14px}nav button.q{background:none;color:var(--ink);border:1px solid var(--line)}nav button[aria-current=page]{background:#2457d6;color:#fff;border-color:#2457d6}select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+nav .mut{margin-left:auto;font-size:.88rem}#view{display:flex;flex-direction:column;height:100dvh}iframe{flex:1;width:100%;border:0}#note{padding:0 16px}
+</style>
+</head>
+<body>
+<main id="in">
+  <p class="mut">CODE{Y}GEN - Build Your Own Portfolio</p>
+  <h1>Results for judges</h1>
+  <p>Scores and reports are private. Please don't share screenshots or the password.</p>
+  <form id="f">
+    <label>Judge password<input name="pw" type="password" required maxlength="72" autocomplete="current-password"></label>
+    <div id="msg" role="alert"></div>
+    <button id="go">Open results</button>
+  </form>
+</main>
+<div id="view" hidden>
+  <nav aria-label="Results">
+    <button class="q" data-page="leaderboard.html">Leaderboard</button>
+    <button class="q" data-page="statistics.html">Statistics</button>
+    <select id="list" aria-label="Participant list"></select>
+    <button class="q" id="out">Sign out</button>
+    <span class="mut" id="upd"></span>
+  </nav>
+  <p id="note" role="status" hidden></p>
+  <iframe id="page" title="Results" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+</div>
+<script src="config.js"></script>
+<script src="results.js"></script>
+</body>
+</html>
