@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
-<title>Event times</title>
+<title>Manage the portal</title>
 <style>
 :root{--ink:#1c2230;--mut:#5d6577;--line:#8a92a3;--bg:#f6f7f9;--card:#fff;--acc:#2457d6;--bad:#a32020;--ok:#17683a}
 @media(prefers-color-scheme:dark){:root{--ink:#e8ebf2;--mut:#a0a8ba;--line:#667085;--bg:#141821;--card:#1c212c;--acc:#7fa4ff;--bad:#ff9a9a;--ok:#7fd6a2}}
@@ -16,24 +16,53 @@ form{display:grid;gap:18px;margin-top:24px}label{display:grid;gap:4px;font-weigh
 input{font:inherit;width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:6px;background:#2457d6;color:#fff;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}a{color:var(--acc)}#msg{color:var(--bad);font-weight:600}#done h2{color:var(--ok);margin:24px 0 4px}#done p{overflow-wrap:anywhere}
+h2{margin:36px 0 4px}#panel form{margin-top:12px}.two{display:flex;gap:10px;flex-wrap:wrap}.q{background:none;color:var(--ink);border:1px solid var(--line);padding:8px 14px}
+#people{list-style:none;padding:0;margin:12px 0}#people li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}#people div{flex:1;min-width:170px;overflow-wrap:anywhere}#people small{display:block}
+select{font:inherit;width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}#new{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:16px 0;background:var(--card)}#new code{display:block;overflow-wrap:anywhere;margin:6px 0 12px;font-size:1.05rem}
+.bad{color:var(--bad);font-weight:600}.good{color:var(--ok);font-weight:600}
 </style>
 </head>
 <body>
 <main>
   <p class="mut">CODE{Y}GEN - Build Your Own Portfolio</p>
-  <h1>Event times</h1>
-  <p>For organisers. All times are Indian time (IST).</p>
-  <p id="now">Loading the current times...</p>
+  <h1>Manage the portal</h1>
   <form id="f">
-    <label>Challenge starts<small>Entries and commits before this do not count as challenge work.</small><input name="start" type="datetime-local" required></label>
-    <label>Deadline<small>Entries after this are marked late.</small><input name="end" type="datetime-local" required></label>
-    <label>Admin password<input name="pw" type="password" required maxlength="72" autocomplete="current-password"></label>
-    <div id="msg" role="alert"></div>
-    <button id="go">Save times</button>
+    <label>Owner password or in-charge code<input name="pw" type="password" required maxlength="72" autocomplete="current-password"></label>
+    <div id="msg" class="bad" role="alert"></div>
+    <button id="go">Sign in</button>
   </form>
-  <section id="done" tabindex="-1" hidden><h2>Saved</h2><p>The submission page shows the new times within a minute. The judge uses them on its next run. Tell the participants too.</p></section>
+  <div id="panel" hidden>
+    <p class="two"><a href="results.html">Open results</a> <a href="#" id="out">Sign out</a></p>
+
+    <h2>Judges and in-charges</h2>
+    <p class="mut">Judges can only see results. An in-charge can also add judges and change the times.</p>
+    <ul id="people"></ul>
+    <div id="new" tabindex="-1" hidden>
+      <b id="newname"></b>
+      <p>Send this link privately, only to them. It is shown only once.</p>
+      <code id="link"></code>
+      <div class="two"><button type="button" id="copy">Copy link</button></div>
+      <p class="mut">Or their code: <span id="code"></span></p>
+    </div>
+    <form id="add">
+      <label>Name<input name="name" required minlength="2" maxlength="60" autocomplete="off"></label>
+      <label id="rolebox">Access<select name="role"><option value="judge">Judge</option><option value="incharge">Portal in-charge</option></select></label>
+      <button>Add person</button>
+    </form>
+    <p id="pmsg" class="bad" role="alert"></p>
+
+    <h2>Event times</h2>
+    <p id="now">Loading the current times...</p>
+    <form id="times">
+      <label>Challenge starts (IST)<small>Entries and commits before this do not count as challenge work.</small><input name="start" type="datetime-local" required></label>
+      <label>Deadline (IST)<small>Entries after this are marked late.</small><input name="end" type="datetime-local" required></label>
+      <button>Save times</button>
+    </form>
+    <p id="tmsg" role="status"></p>
+  </div>
 </main>
 <script src="config.js"></script>
+<script src="portal.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>

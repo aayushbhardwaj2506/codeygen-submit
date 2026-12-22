@@ -25,9 +25,9 @@ nav .mut{margin-left:auto;font-size:.88rem}#view{display:flex;flex-direction:col
 <main id="in">
   <p class="mut">CODE{Y}GEN - Build Your Own Portfolio</p>
   <h1>Results for judges</h1>
-  <p>Scores and reports are private. Please don't share screenshots or the password.</p>
+  <p>Scores and reports are private. Please don't share screenshots, your code or your link.</p>
   <form id="f">
-    <label>Judge password<input name="pw" type="password" required maxlength="72" autocomplete="current-password"></label>
+    <label>Your access code<input name="pw" type="password" required maxlength="72" autocomplete="current-password"></label>
     <div id="msg" role="alert"></div>
     <button id="go">Open results</button>
   </form>
@@ -37,6 +37,7 @@ nav .mut{margin-left:auto;font-size:.88rem}#view{display:flex;flex-direction:col
     <button class="q" data-page="leaderboard.html">Leaderboard</button>
     <button class="q" data-page="statistics.html">Statistics</button>
     <select id="list" aria-label="Participant list"></select>
+    <a id="manage" href="admin.html" hidden>Manage</a>
     <button class="q" id="out">Sign out</button>
     <span class="mut" id="upd"></span>
   </nav>
@@ -44,6 +45,7 @@ nav .mut{margin-left:auto;font-size:.88rem}#view{display:flex;flex-direction:col
   <iframe id="page" title="Results" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
 </div>
 <script src="config.js"></script>
+<script src="portal.js"></script>
 <script src="results.js"></script>
 </body>
 </html>

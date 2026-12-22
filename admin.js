@@ -1,25 +1,63 @@
-const C = window.SUBMIT, $ = (id) => document.getElementById(id), f = $("f");
-const call = async (name, body) => {
-  const r = await fetch(C.url.replace(/\/+$/, "") + "/rest/v1/rpc/" + name, { method: "POST", headers: { apikey: C.key, "Content-Type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(15000) });
-  const b = await r.json();
-  if (!r.ok) throw new Error("refused");
-  return b;
-};
 const show = (t) => new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" });
 const box = (t) => new Date(new Date(t).getTime() + 330 * 60000).toISOString().slice(0, 16);   // IST for the input, whatever the device's own zone
-function fill(t) {
-  $("now").textContent = `Now set to: ${show(t.starts_at)} until ${show(t.ends_at)}.`;
-  f.start.value = box(t.starts_at); f.end.value = box(t.ends_at);
-}
-call("event_times", {}).then(fill).catch(() => { $("now").textContent = "The current times could not be loaded. Check your internet and reload."; });
+const ROLE = { judge: "Judge", incharge: "Portal in-charge" };
 
-f.addEventListener("submit", async (ev) => {
-  ev.preventDefault();
-  $("msg").textContent = ""; $("done").hidden = true; $("go").disabled = true;
+function signOut(text = "") { forget(); $("panel").hidden = true; $("new").hidden = true; $("link").textContent = $("code").textContent = ""; $("f").hidden = false; $("msg").textContent = text; }
+async function ask(name, body, where) {   // returns the answer, or null after showing what went wrong
+  $(where).textContent = "";
   try {
-    const r = await call("set_event_times", { p_password: f.pw.value, p_starts_at: f.start.value + ":00+05:30", p_ends_at: f.end.value + ":00+05:30" });
-    if (r.ok) { fill(r); f.pw.value = ""; $("done").hidden = false; $("done").focus(); }
-    else $("msg").textContent = r.error;
-  } catch { $("msg").textContent = "Not confirmed. Reload this page to see which times are set."; }
-  $("go").disabled = false;
+    const r = await call(name, { p_token: store.token, ...body });
+    if (r.error === "login") { signOut("Please sign in again."); return null; }
+    if (r.error) { $(where).className = "bad"; $(where).textContent = r.error; return null; }
+    return r;
+  } catch { $(where).className = "bad"; $(where).textContent = "Not confirmed. Check your internet and reload to see what was saved."; return null; }
+}
+function button(text, act) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "q"; b.textContent = text;
+  b.addEventListener("click", async () => { b.disabled = true; await act(); b.disabled = false; });
+  return b;
+}
+async function people() {
+  const r = await ask("portal_people", {}, "pmsg"); if (!r) return false;
+  const owner = r.role === "owner"; $("rolebox").hidden = !owner;
+  $("people").replaceChildren(...r.people.map((p) => {
+    const li = document.createElement("li"), d = document.createElement("div"), s = document.createElement("small");
+    s.textContent = `${ROLE[p.role]}, ${p.last_login ? "last signed in " + show(p.last_login) : "not signed in yet"}`; d.append(p.name, s); li.append(d);
+    if (owner || p.role === "judge") li.append(
+      button("New link", async () => { if (confirm(`Make a new link for ${p.name}? Their old one stops working.`)) invite(await ask("portal_change", { p_id: p.id, p_remove: false }, "pmsg")); }),
+      button("Remove", async () => { if (confirm(`Remove ${p.name}? They lose access at once.`) && await ask("portal_change", { p_id: p.id, p_remove: true }, "pmsg")) { $("new").hidden = true; await people(); } }));
+    return li;
+  }));
+  if (!r.people.length) { const li = document.createElement("li"); li.textContent = "Nobody added yet."; $("people").append(li); }
+  return true;
+}
+function invite(r) {
+  if (!r) return;
+  $("newname").textContent = `Link for ${r.name} (${ROLE[r.role]})`;
+  $("code").textContent = r.code.match(/.{4}/g).join("-");
+  $("link").textContent = new URL((r.role === "judge" ? "results.html" : "admin.html") + "#code=" + r.code, location.href).href;
+  $("copy").textContent = "Copy link"; $("new").hidden = false; $("new").focus();
+}
+function fill(t) { $("now").textContent = `Now set to: ${show(t.starts_at)} until ${show(t.ends_at)}.`; $("times").start.value = box(t.starts_at); $("times").end.value = box(t.ends_at); }
+async function start() {
+  if (store.role === "judge") { location.replace("results.html"); return; }
+  if (!await people()) { if (store.token) signOut("Could not connect. Please try again."); return; }
+  $("f").hidden = true; $("panel").hidden = false;
+  call("event_times", {}).then(fill).catch(() => { $("now").textContent = "The current times could not be loaded. Reload the page."; });
+}
+
+$("add").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); const f = ev.target, b = f.querySelector("button"); b.disabled = true;
+  const r = await ask("portal_add", { p_name: f.name.value, p_role: $("rolebox").hidden ? "judge" : f.role.value }, "pmsg");
+  if (r) { f.reset(); await people(); invite(r); }
+  b.disabled = false;
 });
+$("times").addEventListener("submit", async (ev) => {
+  ev.preventDefault(); const f = ev.target, b = f.querySelector("button"); b.disabled = true;
+  const r = await ask("portal_set_times", { p_starts_at: f.start.value + ":00+05:30", p_ends_at: f.end.value + ":00+05:30" }, "tmsg");
+  if (r) { fill(r); $("tmsg").className = "good"; $("tmsg").textContent = "Saved. The submission page updates within a minute. Tell the participants too."; }
+  b.disabled = false;
+});
+$("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("link").textContent); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Select the link and copy it"; } });
+$("out").addEventListener("click", (ev) => { ev.preventDefault(); signOut(); });
+setUpSignIn(start);
