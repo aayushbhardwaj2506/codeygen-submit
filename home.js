@@ -24,6 +24,7 @@ $("door").addEventListener("submit", async (ev) => {
   $("enter").disabled = false;
 });
 call("event_times", {}).then((t) => {
-  const f = (x) => new Date(x).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "long", hour: "numeric", minute: "2-digit" }), now = new Date(t.now);
-  $("when").textContent = now < new Date(t.starts_at) ? `The challenge starts on ${f(t.starts_at)} IST.` : now < new Date(t.ends_at) ? `Submissions are open until ${f(t.ends_at)} IST.` : "Submissions are closed. See the live top 10 below.";
+  setTimes(t); const now = new Date(t.now);
+  $("when").textContent = now < new Date(t.starts_at) ? `Design it, publish it on GitHub Pages, and send us the link. We start on ${ist(t.starts_at)} IST.` : now < new Date(t.ends_at) ? `Submissions are open until ${ist(t.ends_at)} IST.` : "Submissions are closed. The top 10 updates as the scores come in.";
+  $("t1").textContent = `Starts on ${ist(t.starts_at)}`; $("t2").textContent = `Send both links by ${ist(t.ends_at)}`;
 }).catch(() => {});

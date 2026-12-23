@@ -9,27 +9,54 @@
 <link rel="icon" href="logo.webp">
 <link rel="stylesheet" href="style.css">
 <style>
-main{max-width:900px}h1{font-size:clamp(2.1rem,7vw,3.2rem)}h1 span{background:linear-gradient(100deg,#ff4d5b,#ff8a5c);background-clip:text;-webkit-background-clip:text;color:transparent}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:30px}.cards .card{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.cards h2{margin:0;font-size:1.35rem}.cards p{margin:0 0 10px;color:var(--mut)}.cards .card>:last-child{margin-top:auto}
-.go{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--btn);color:#fff;text-decoration:none;font:700 1rem "Space Grotesk",sans-serif}.go:hover{filter:brightness(1.12)}.go.q{background:#ffffff0d;color:var(--ink);border:1px solid var(--edge)}
-#door{all:unset;display:grid;gap:8px;width:100%}#hi:empty{display:none}#hi{color:var(--ok)}#enter{justify-self:start}#pin{width:8.5rem;font-size:1.2rem;letter-spacing:.35em;text-align:center}#pmsg:empty{display:none}
+main{max-width:1120px;padding-top:44px}.hero{display:grid;gap:44px;align-items:center}h1{font-size:clamp(2.7rem,11vw,5rem);line-height:1.02;margin-bottom:22px}#when{font-size:1.12rem;max-width:34em}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 32px}.acts .go{padding:14px 24px;font-size:1.06rem}
+.win{border:1px solid var(--line);border-radius:var(--r);background:var(--deep);overflow:hidden}.bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--card)}.bar i{width:10px;height:10px;border-radius:50%;background:#45434b}.bar i:first-child{background:var(--red)}
+.code{margin:0;padding:18px 18px 16px;font:.84rem/1.85 ui-monospace,Consolas,Menlo,monospace;color:#d9d7dc;white-space:pre;overflow:hidden}.code span{display:block;animation:in .4s both;animation-delay:calc(var(--i)*.5s + .2s)}.code b{font-weight:400;color:var(--acc)}.code em{font-style:normal;color:#f0c98a}
+.view{display:grid;gap:12px;padding:20px 18px;border-top:1px solid var(--line);background:#f3f0ea;color:#17161a}.view>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.5s + .45s)}.view p{margin:0;font-weight:700;font-size:1.5rem;line-height:1.1;letter-spacing:-.03em}.view small{display:block;margin-top:5px;font-size:.85rem;letter-spacing:0;color:#5c5962}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tiles i{height:64px;border-radius:7px;background:#17161a}.tiles i:nth-child(1){background:var(--btn)}.tiles i:nth-child(3){background:#d5cfc3}.view u{justify-self:start;padding:7px 14px;border-radius:7px;background:#17161a;color:#fff;font-size:.85rem;font-weight:700;text-decoration:none}
+@keyframes in{from{opacity:0;transform:translateX(-8px)}}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.line{list-style:none;margin:72px 0 0;padding:0;display:grid;border-top:1px solid var(--line)}.line li{position:relative;padding:18px 0 18px 26px}.line li::before{content:"";position:absolute;left:0;top:26px;width:11px;height:11px;border-radius:50%;border:2px solid var(--edge);background:var(--bg)}.line b{display:block;font-size:1.12rem}.line span{color:var(--mut)}
+[data-phase=before] .line li:nth-child(1)::before,[data-phase=open] .line li:nth-child(2)::before,[data-phase=closed] .line li:nth-child(3)::before{background:var(--red);border-color:var(--red)}
+.judge{display:grid;gap:22px;margin-top:72px;padding-top:40px;border-top:1px solid var(--line);scroll-margin-top:12px}.judge h2{margin:0 0 8px;font-size:clamp(1.8rem,5vw,2.4rem)}#door{margin:0;gap:12px}#hi:empty,#pmsg:empty{display:none}#hi{font-size:1.2rem;color:var(--ok)}#enter{justify-self:start}#pin{width:10rem;font-size:1.35rem;letter-spacing:.35em;text-align:center}
+@media(min-width:760px){.line{grid-template-columns:repeat(4,1fr);gap:28px}.line li{padding:26px 0 0}.line li::before{top:-6px}.judge{grid-template-columns:1fr 1fr;gap:64px}}
+@media(min-width:940px){main{padding-top:64px}.hero{grid-template-columns:1.12fr 1fr;gap:72px}}
 </style>
 </head>
 <body>
+<header class="top">
+  <a class="brand" href="home.html" aria-current="page"><img src="logo.webp" alt="Home" width="42" height="42"><div>CODE<span class="y">{Y}</span>GEN<small>VIT Chennai</small></div></a>
+  <nav class="links" aria-label="Main"><a href="./">Submit</a><a href="leaderboard.html">Top 10</a><a href="#judges">Judges</a></nav>
+</header>
 <main>
-  <div class="brand"><img src="logo.webp" alt="" width="52" height="52"><div>CODE<span class="y">{Y}</span>GEN<small>VIT Chennai</small></div></div>
-  <h1>Build Your Own <span>Portfolio</span></h1>
-  <p id="when" class="mut">One place for students, judges and organisers.</p>
-  <div class="cards">
-    <section class="card"><h2>Submit your portfolio</h2><p>Send your site link and GitHub repo before the deadline.</p><a class="go" href="./">Submit</a></section>
-    <section class="card"><h2>Live top 10</h2><p>The best portfolios, updated while the judges score.</p><a class="go" href="leaderboard.html">See the top 10</a></section>
-    <section class="card"><h2>Judges</h2><p>Enter your registration number, then your own 4-digit PIN.</p>
-      <form id="door"><label for="reg">Registration number</label><input id="reg" maxlength="12" autocapitalize="characters" autocomplete="username" spellcheck="false" placeholder="24BCE1234"><b id="hi" role="status"></b><div id="pinbox" hidden><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN" placeholder="PIN"></div><button id="enter">Open</button><span id="pmsg" class="bad" role="alert"></span></form></section>
-    <section class="card"><h2>Organisers</h2><p>Add judges, make their PINs and change the times.</p><a class="go q" href="admin.html">Manage</a></section>
+  <div class="hero">
+    <section>
+      <h1>Build your own <span class="br" aria-hidden="true">{</span>portfolio<span class="br" aria-hidden="true">}</span></h1>
+      <p id="when" class="mut">Design it, publish it on GitHub Pages, and send us the link.</p>
+      <div class="acts"><a class="go" href="./">Submit your portfolio</a><a class="go q" href="leaderboard.html">See the top 10</a></div>
+      <div id="clock" role="timer" hidden><p id="cl"></p><div class="cells"><div><b id="cd"></b><small>days</small></div><div><b id="ch"></b><small>hours</small></div><div><b id="cm"></b><small>minutes</small></div><div><b id="cs"></b><small>seconds</small></div></div></div>
+    </section>
+    <div class="win" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="code"><span style="--i:0">&lt;<b>h1</b>&gt;<em>Hi, this is me</em>&lt;/<b>h1</b>&gt;</span><span style="--i:1">&lt;<b>section</b> id="<em>projects</em>"&gt;</span><span style="--i:2">&lt;<b>a</b> href="<em>#contact</em>"&gt;Say hello&lt;/<b>a</b>&gt;</span></div>
+      <div class="view"><p style="--i:0">Hi, this is me<small>Student, maker, builder of things</small></p><div class="tiles" style="--i:1"><i></i><i></i><i></i></div><u style="--i:2">Say hello</u></div>
+    </div>
   </div>
+  <ol class="line">
+    <li><b>Build</b><span id="t1">Make your site during the challenge</span></li>
+    <li><b>Submit</b><span id="t2">Send your site and repo links before the deadline</span></li>
+    <li><b>Judging</b><span>An AI review first, then our four judges</span></li>
+    <li><b>Top 10</b><span>Shown live as the scores come in</span></li>
+  </ol>
+  <section class="judge" id="judges">
+    <div><h2>Judges, sign in here</h2><p class="mut">Type your registration number. When your name comes up, enter your own 4-digit PIN.</p></div>
+    <form id="door"><label for="reg">Registration number</label><input id="reg" maxlength="12" autocapitalize="characters" autocomplete="username" spellcheck="false" placeholder="24BCE1234"><b id="hi" role="status"></b><div id="pinbox" hidden><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN" placeholder="PIN"></div><button id="enter">Open</button><span id="pmsg" class="bad" role="alert"></span></form>
+  </section>
 </main>
+<footer class="foot2"><span>CODE<span class="y">{Y}</span>GEN, VIT Chennai</span><a href="admin.html">Manage the event</a></footer>
 <script src="config.js"></script>
 <script src="portal.js"></script>
+<script src="clock.js"></script>
 <script src="home.js"></script>
 </body>
 </html>

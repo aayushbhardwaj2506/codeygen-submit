@@ -8,19 +8,21 @@
 <link rel="icon" href="logo.webp">
 <link rel="stylesheet" href="style.css">
 <style>
-main{max-width:1000px}h1{font-size:clamp(2rem,6vw,3rem)}h1 span{background:linear-gradient(100deg,#ff4d5b,#ff8a5c);background-clip:text;-webkit-background-clip:text;color:transparent}
-form{margin-top:0}#go{padding:14px;font-size:1.08rem}#clock{margin:22px 0}#clock p{margin:0 0 10px;font-weight:600}.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.cells div{padding:10px 2px 8px;border:1px solid var(--line);border-radius:12px;background:#0d0d12}.cells b{display:block;font:700 clamp(1.6rem,7vw,2.3rem)/1.1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}.cells small{font-size:.8rem}
-.steps{margin:22px 0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:s}.steps li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;counter-increment:s}.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:9px;border:1px solid var(--acc);color:var(--acc);font:700 1rem "Space Grotesk",sans-serif}
-@media(min-width:820px){.cols{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}main{padding-top:48px}}@media(max-width:819px){.steps{display:none}#f,#done{margin-top:20px}}
-#done h2{margin-top:0!important}#done h2{color:var(--ok);margin:24px 0 4px}#done p{overflow-wrap:anywhere}
+main{max-width:1120px;padding-top:36px}h1{margin-bottom:16px}form{margin-top:0}#go{padding:15px;font-size:1.08rem}#clock{margin:26px 0}
+.steps{margin:30px 0;padding:0;list-style:none;counter-reset:s;border-top:1px solid var(--line)}.steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);counter-increment:s}.steps li::before{content:counter(s);color:var(--acc);font-weight:700}
+@media(min-width:860px){.cols{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}main{padding-top:56px}}@media(max-width:859px){.steps{display:none}#f,#done{margin-top:24px}}
+#done{border-color:var(--ok)}#done h2{margin:0 0 6px;color:var(--ok);font-size:1.7rem}#done p{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
+<header class="top">
+  <a class="brand" href="home.html"><img src="logo.webp" alt="Home" width="42" height="42"><div>CODE<span class="y">{Y}</span>GEN<small>Build Your Own Portfolio</small></div></a>
+  <nav class="links" aria-label="Main"><a href="./" aria-current="page">Submit</a><a href="leaderboard.html">Top 10</a><a href="home.html#judges">Judges</a></nav>
+</header>
 <main>
-  <a class="brand" href="home.html" title="Home"><img src="logo.webp" alt="" width="52" height="52"><div>CODE<span class="y">{Y}</span>GEN<small>Build Your Own Portfolio</small></div></a>
   <div class="cols">
   <section>
-  <h1>Submit your <span>portfolio</span></h1>
+  <h1>Submit your <span class="br" aria-hidden="true">{</span>portfolio<span class="br" aria-hidden="true">}</span></h1>
   <p id="when">Checking the deadline...</p>
   <div id="clock" role="timer" hidden><p id="cl"></p><div class="cells"><div><b id="cd"></b><small>days</small></div><div><b id="ch"></b><small>hours</small></div><div><b id="cm"></b><small>minutes</small></div><div><b id="cs"></b><small>seconds</small></div></div></div>
   <ol class="steps"><li>Publish your site on GitHub Pages and make the repo public.</li><li>Open your link in a private window to check that it works.</li><li>Fill in the form and take a screenshot of the confirmation.</li></ol>
@@ -47,7 +49,9 @@ form{margin-top:0}#go{padding:14px;font-size:1.08rem}#clock{margin:22px 0}#clock
   </div>
   </div>
 </main>
+<footer class="foot2"><span>CODE<span class="y">{Y}</span>GEN, VIT Chennai</span><a href="home.html">Home</a></footer>
 <script src="config.js"></script>
+<script src="clock.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
