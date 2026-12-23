@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="The live top 10 of the CODE{Y}GEN Build Your Own Portfolio challenge.">
+<title>Top 10 portfolios</title>
+<link rel="icon" href="logo.webp">
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:760px}h1{font-size:clamp(2rem,7vw,3rem)}h1 span{background:linear-gradient(100deg,#ff4d5b,#ff8a5c);background-clip:text;-webkit-background-clip:text;color:transparent}
+#state{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 0}.live{display:inline-flex;gap:8px;align-items:center;padding:3px 12px;border:1px solid var(--edge);border-radius:99px;font-weight:700;font-size:.88rem}.live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red)}.live.final{color:var(--gold);border-color:var(--gold)}.live.final::before{background:var(--gold)}
+#podium{margin-top:40px}#empty{margin-top:28px;text-align:center;padding:44px 20px}#empty h2{margin:0 0 6px}
+#rest{list-style:none;margin:26px 0 0;padding:4px 20px}#rest li{display:grid;grid-template-columns:34px 1fr auto;gap:4px 12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}#rest li:last-child{border:0}#rest b{font:700 1.15rem "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}#rest a{overflow-wrap:anywhere;font-weight:600;color:var(--ink)}#rest .place{color:var(--mut)}#rest .meter{grid-column:2/-1;margin:2px 0 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="logo.webp" alt="" width="52" height="52"><div>CODE<span class="y">{Y}</span>GEN<small>Build Your Own Portfolio</small></div></div>
+  <h1>Top 10 <span>portfolios</span></h1>
+  <p>Ranked by the judges' average score out of 100. Click a name to open the site.</p>
+  <p id="state"><span class="live" id="live" hidden></span><span class="mut" id="upd" role="status">Loading...</span></p>
+  <ol id="podium" hidden></ol>
+  <ol id="rest" class="card" start="4" hidden></ol>
+  <section id="empty" class="card" hidden><h2>No scores yet</h2><p class="mut">The top 10 appears here as soon as the judges start scoring, after submissions close. This page updates by itself.</p></section>
+  <p class="mut"><a href="./">Submit your portfolio</a></p>
+</main>
+<script src="config.js"></script>
+<script src="leaderboard.js"></script>
+</body>
+</html>
