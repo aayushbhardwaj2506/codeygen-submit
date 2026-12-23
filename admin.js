@@ -2,7 +2,7 @@ const show = (t) => new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkat
 const box = (t) => new Date(new Date(t).getTime() + 330 * 60000).toISOString().slice(0, 16);   // IST for the input, whatever the device's own zone
 const ROLE = { judge: "Judge", incharge: "Portal in-charge" };
 
-function signOut(text = "") { forget(); $("panel").hidden = true; $("new").hidden = true; $("link").textContent = $("code").textContent = ""; $("f").hidden = false; $("msg").textContent = text; }
+function signOut(text = "") { forget(); $("panel").hidden = true; $("new").hidden = $("newpin").hidden = true; $("link").textContent = $("code").textContent = $("pinval").textContent = ""; $("f").hidden = false; $("msg").textContent = text; }
 async function ask(name, body, where) {   // returns the answer, or null after showing what went wrong
   $(where).textContent = "";
   try {
@@ -22,7 +22,12 @@ async function people() {
   const owner = r.role === "owner"; $("rolebox").hidden = $("run").hidden = !owner;
   $("people").replaceChildren(...r.people.map((p) => {
     const li = document.createElement("li"), d = document.createElement("div"), s = document.createElement("small");
-    s.textContent = `${ROLE[p.role]}, ${p.last_login ? "last signed in " + show(p.last_login) : "not signed in yet"}`; d.append(p.name, s); li.append(d);
+    s.textContent = `${ROLE[p.role]}, ${p.reg_no ? p.reg_no + (p.pin ? ", has a PIN, " : ", ") : ""}${p.last_login ? "last signed in " + show(p.last_login) : "not signed in yet"}`; d.append(p.name, s); li.append(d);
+    if (p.role === "judge") li.append(button("New PIN", async () => {
+      const reg = p.reg_no || prompt(`Registration number of ${p.name}?`); if (!reg || (p.pin && !confirm(`Make a new PIN for ${p.name}? The old one stops working.`))) return;
+      const r = await ask("portal_new_pin", { p_id: p.id, p_reg: reg }, "pmsg"); if (!r) return;
+      await people(); $("pinname").textContent = `${r.name} (${r.reg_no})`; $("pinval").textContent = r.pin; $("newpin").hidden = false; $("newpin").focus();
+    }));
     if (owner || p.role === "judge") li.append(
       button("New link", async () => { if (confirm(`Make a new link for ${p.name}? Their old one stops working.`)) invite(await ask("portal_change", { p_id: p.id, p_remove: false }, "pmsg")); }),
       button("Remove", async () => { if (confirm(`Remove ${p.name}? They lose access at once. Scores they already gave stay.`) && await ask("portal_change", { p_id: p.id, p_remove: true }, "pmsg")) { $("new").hidden = true; await people(); } }));
@@ -43,7 +48,6 @@ async function start() {
   if (store.role === "judge") { location.replace("results.html"); return; }
   if (!await people()) { if (store.token) signOut("Could not connect. Please try again."); return; }
   $("f").hidden = true; $("panel").hidden = false;
-  call("judge_door", { p_pin: "" }).then((r) => { $("pinstate").textContent = r.set ? "A PIN is set. Saving a new one replaces it." : "No PIN is set yet."; }).catch(() => {});
   call("event_times", {}).then(fill).catch(() => { $("now").textContent = "The current times could not be loaded. Reload the page."; });
 }
 
@@ -57,11 +61,6 @@ $("times").addEventListener("submit", async (ev) => {
   ev.preventDefault(); const f = ev.target, b = f.querySelector("button"); b.disabled = true;
   const r = await ask("portal_set_times", { p_starts_at: f.start.value + ":00+05:30", p_ends_at: f.end.value + ":00+05:30" }, "tmsg");
   if (r) { fill(r); $("tmsg").className = "good"; $("tmsg").textContent = "Saved. The submission page updates within a minute. Tell the participants too."; }
-  b.disabled = false;
-});
-$("pinform").addEventListener("submit", async (ev) => {
-  ev.preventDefault(); const f = ev.target, b = f.querySelector("button"); b.disabled = true;
-  if (await ask("portal_set_pin", { p_pin: f.pin.value }, "pinmsg")) { f.reset(); $("pinstate").textContent = "A PIN is set. Saving a new one replaces it."; $("pinmsg").className = "good"; $("pinmsg").textContent = "Saved. Share it with your judges."; }
   b.disabled = false;
 });
 $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("link").textContent); $("copy").textContent = "Copied"; } catch { $("copy").textContent = "Select the link and copy it"; } });

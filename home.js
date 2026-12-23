@@ -1,11 +1,25 @@
-// The home page. The PIN only leads to the results page; scores are protected there by each judge's own sign-in.
+// The home page. Judges type their registration number, see their name, then enter their own PIN.
+const clean = () => $("reg").value.toUpperCase().replace(/[^A-Z0-9]/g, ""), FULL = /^\d{2}[A-Z]{3}\d{4}$/;
+let known = "";
+async function hello() {   // shows the judge's name and the PIN box
+  const reg = clean(); if (reg === known) return;
+  known = ""; $("pinbox").hidden = true; $("hi").textContent = $("pmsg").textContent = "";
+  if (!FULL.test(reg)) return;
+  try {
+    const r = await call("judge_name", { p_reg: reg }); if (reg !== clean()) return;   // changed meanwhile
+    if (r.name) { known = reg; $("hi").textContent = "Hi, " + r.name; $("pinbox").hidden = false; $("pin").focus(); } else $("pmsg").textContent = r.error;
+  } catch { $("pmsg").textContent = "Could not connect. Check your internet and try again."; }
+}
+$("reg").addEventListener("input", hello);
 $("door").addEventListener("submit", async (ev) => {
   ev.preventDefault(); $("pmsg").textContent = "";
+  if (!FULL.test(clean())) { $("pmsg").textContent = "Enter your registration number, like 24BCE1234."; $("reg").focus(); return; }
+  if (known !== clean()) return hello();
   if (!/^\d{4}$/.test($("pin").value)) { $("pmsg").textContent = "Enter the 4 digits."; $("pin").focus(); return; }
   $("enter").disabled = true;
   try {
-    const r = await call("judge_door", { p_pin: $("pin").value });
-    if (r.ok) { $("pin").value = ""; location.href = "results.html"; } else { $("pmsg").textContent = r.error; $("pin").select(); }
+    const r = keep(await call("pin_login", { p_reg: known, p_pin: $("pin").value }));
+    if (r.token) { $("pin").value = ""; location.href = "results.html"; } else { $("pmsg").textContent = r.error; $("pin").select(); }
   } catch { $("pmsg").textContent = "Could not connect. Check your internet and try again."; }
   $("enter").disabled = false;
 });

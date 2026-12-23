@@ -11,6 +11,9 @@ const call = async (name, body) => {
 const isCode = (s) => /^[A-HJ-NP-Z2-9]{4}(-?[A-HJ-NP-Z2-9]{4}){3}$/.test(s.trim());
 async function signIn(secret) {   // a personal code, or the owner's password
   const r = isCode(secret) ? await call("code_login", { p_code: secret }) : await call("owner_login", { p_password: secret });
+  return keep(r);
+}
+function keep(r) {
   if (r.token) { forget(); const s = r.role === "judge" ? localStorage : sessionStorage; s.setItem("portal", r.token); s.setItem("role", r.role); }
   return r;
 }

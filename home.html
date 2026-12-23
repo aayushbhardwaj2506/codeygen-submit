@@ -12,7 +12,7 @@
 main{max-width:900px}h1{font-size:clamp(2.1rem,7vw,3.2rem)}h1 span{background:linear-gradient(100deg,#ff4d5b,#ff8a5c);background-clip:text;-webkit-background-clip:text;color:transparent}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:30px}.cards .card{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.cards h2{margin:0;font-size:1.35rem}.cards p{margin:0 0 10px;color:var(--mut)}.cards .card>:last-child{margin-top:auto}
 .go{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--btn);color:#fff;text-decoration:none;font:700 1rem "Space Grotesk",sans-serif}.go:hover{filter:brightness(1.12)}.go.q{background:#ffffff0d;color:var(--ink);border:1px solid var(--edge)}
-#door{all:unset;display:grid;gap:8px;width:100%}#door div{display:flex;gap:10px}#pin{width:8.5rem;font-size:1.2rem;letter-spacing:.35em;text-align:center}#pin::placeholder{letter-spacing:.35em}#pmsg:empty{display:none}
+#door{all:unset;display:grid;gap:8px;width:100%}#hi:empty{display:none}#hi{color:var(--ok)}#enter{justify-self:start}#pin{width:8.5rem;font-size:1.2rem;letter-spacing:.35em;text-align:center}#pmsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -23,9 +23,9 @@ main{max-width:900px}h1{font-size:clamp(2.1rem,7vw,3.2rem)}h1 span{background:li
   <div class="cards">
     <section class="card"><h2>Submit your portfolio</h2><p>Send your site link and GitHub repo before the deadline.</p><a class="go" href="./">Submit</a></section>
     <section class="card"><h2>Live top 10</h2><p>The best portfolios, updated while the judges score.</p><a class="go" href="leaderboard.html">See the top 10</a></section>
-    <section class="card"><h2>Judges</h2><p>Enter the 4-digit PIN from the organiser.</p>
-      <form id="door"><label for="pin">PIN</label><div><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required><button id="enter">Open</button></div><span id="pmsg" class="bad" role="alert"></span></form></section>
-    <section class="card"><h2>Organisers</h2><p>Add judges, change the times and set the judges' PIN.</p><a class="go q" href="admin.html">Manage</a></section>
+    <section class="card"><h2>Judges</h2><p>Enter your registration number, then your own 4-digit PIN.</p>
+      <form id="door"><label for="reg">Registration number</label><input id="reg" maxlength="12" autocapitalize="characters" autocomplete="username" spellcheck="false" placeholder="24BCE1234"><b id="hi" role="status"></b><div id="pinbox" hidden><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="PIN" placeholder="PIN"></div><button id="enter">Open</button><span id="pmsg" class="bad" role="alert"></span></form></section>
+    <section class="card"><h2>Organisers</h2><p>Add judges, make their PINs and change the times.</p><a class="go q" href="admin.html">Manage</a></section>
   </div>
 </main>
 <script src="config.js"></script>

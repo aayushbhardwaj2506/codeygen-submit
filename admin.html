@@ -27,7 +27,7 @@
     <p class="two"><a href="results.html">Open results</a> <a id="run" href="https://github.com/aayushbhardwaj2506/portfolio-judge/actions/workflows/judge.yml" target="_blank" rel="noopener" hidden>Start the AI judge</a> <a href="#" id="out">Sign out</a></p>
 
     <h2>Judges and in-charges</h2>
-    <p class="mut">Judges can see results and give their own scores. An in-charge can also add judges, change the times and lock the scores.</p>
+    <p class="mut">Judges sign in on the <a href="home.html">home page</a> with their registration number and PIN. <b>New PIN</b> makes one. Judges can see results and give their own scores. An in-charge can also add judges, change the times and lock the scores.</p>
     <ul id="people"></ul>
     <div id="new" tabindex="-1" hidden>
       <b id="newname"></b>
@@ -36,21 +36,13 @@
       <div class="two"><button type="button" id="copy">Copy link</button></div>
       <p class="mut">Or their code: <span id="code"></span></p>
     </div>
+    <div id="newpin" class="card" tabindex="-1" hidden><b id="pinname"></b><p>PIN: <b id="pinval"></b></p><p class="mut">Send it privately, only to them. It is shown only once.</p></div>
     <form id="add">
       <label>Name<input name="name" required minlength="2" maxlength="60" autocomplete="off"></label>
       <label id="rolebox">Access<select name="role"><option value="judge">Judge</option><option value="incharge">Portal in-charge</option></select></label>
       <button>Add person</button>
     </form>
     <p id="pmsg" class="bad" role="alert"></p>
-
-    <h2>Judges' PIN</h2>
-    <p class="mut">The 4 digits judges type on the <a href="home.html">home page</a>. It only opens the results page. The first time, each judge also needs their personal link.</p>
-    <p id="pinstate"></p>
-    <form id="pinform">
-      <label>New PIN (4 digits)<input name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label>
-      <button>Save PIN</button>
-    </form>
-    <p id="pinmsg" role="status"></p>
 
     <h2>Event times</h2>
     <p id="now">Loading the current times...</p>
