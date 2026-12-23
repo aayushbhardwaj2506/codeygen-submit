@@ -16,7 +16,7 @@
 </head>
 <body>
 <main>
-  <div class="brand"><img src="logo.webp" alt="" width="52" height="52"><div>CODE<span class="y">{Y}</span>GEN<small>Build Your Own Portfolio</small></div></div>
+  <a class="brand" href="home.html" title="Home"><img src="logo.webp" alt="" width="52" height="52"><div>CODE<span class="y">{Y}</span>GEN<small>Build Your Own Portfolio</small></div></a>
   <h1>Manage the portal</h1>
   <form id="f">
     <label>Owner password or in-charge code<input name="pw" type="password" required maxlength="72" autocomplete="current-password"></label>
@@ -24,7 +24,7 @@
     <button id="go">Sign in</button>
   </form>
   <div id="panel" hidden>
-    <p class="two"><a href="results.html">Open results</a> <a href="#" id="out">Sign out</a></p>
+    <p class="two"><a href="results.html">Open results</a> <a id="run" href="https://github.com/aayushbhardwaj2506/portfolio-judge/actions/workflows/judge.yml" target="_blank" rel="noopener" hidden>Start the AI judge</a> <a href="#" id="out">Sign out</a></p>
 
     <h2>Judges and in-charges</h2>
     <p class="mut">Judges can see results and give their own scores. An in-charge can also add judges, change the times and lock the scores.</p>
@@ -42,6 +42,15 @@
       <button>Add person</button>
     </form>
     <p id="pmsg" class="bad" role="alert"></p>
+
+    <h2>Judges' PIN</h2>
+    <p class="mut">The 4 digits judges type on the <a href="home.html">home page</a>. It only opens the results page. The first time, each judge also needs their personal link.</p>
+    <p id="pinstate"></p>
+    <form id="pinform">
+      <label>New PIN (4 digits)<input name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"></label>
+      <button>Save PIN</button>
+    </form>
+    <p id="pinmsg" role="status"></p>
 
     <h2>Event times</h2>
     <p id="now">Loading the current times...</p>

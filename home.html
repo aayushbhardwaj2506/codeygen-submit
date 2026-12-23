@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="CODE{Y}GEN Build Your Own Portfolio: submit your portfolio, see the live top 10, and sign in as a judge.">
+<title>Build Your Own Portfolio | CODE{Y}GEN</title>
+<link rel="icon" href="logo.webp">
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:900px}h1{font-size:clamp(2.1rem,7vw,3.2rem)}h1 span{background:linear-gradient(100deg,#ff4d5b,#ff8a5c);background-clip:text;-webkit-background-clip:text;color:transparent}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:30px}.cards .card{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.cards h2{margin:0;font-size:1.35rem}.cards p{margin:0 0 10px;color:var(--mut)}.cards .card>:last-child{margin-top:auto}
+.go{display:inline-block;padding:12px 20px;border-radius:10px;background:var(--btn);color:#fff;text-decoration:none;font:700 1rem "Space Grotesk",sans-serif}.go:hover{filter:brightness(1.12)}.go.q{background:#ffffff0d;color:var(--ink);border:1px solid var(--edge)}
+#door{all:unset;display:grid;gap:8px;width:100%}#door div{display:flex;gap:10px}#pin{width:8.5rem;font-size:1.2rem;letter-spacing:.35em;text-align:center}#pin::placeholder{letter-spacing:.35em}#pmsg:empty{display:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="logo.webp" alt="" width="52" height="52"><div>CODE<span class="y">{Y}</span>GEN<small>VIT Chennai</small></div></div>
+  <h1>Build Your Own <span>Portfolio</span></h1>
+  <p id="when" class="mut">One place for students, judges and organisers.</p>
+  <div class="cards">
+    <section class="card"><h2>Submit your portfolio</h2><p>Send your site link and GitHub repo before the deadline.</p><a class="go" href="./">Submit</a></section>
+    <section class="card"><h2>Live top 10</h2><p>The best portfolios, updated while the judges score.</p><a class="go" href="leaderboard.html">See the top 10</a></section>
+    <section class="card"><h2>Judges</h2><p>Enter the 4-digit PIN from the organiser.</p>
+      <form id="door"><label for="pin">PIN</label><div><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" required><button id="enter">Open</button></div><span id="pmsg" class="bad" role="alert"></span></form></section>
+    <section class="card"><h2>Organisers</h2><p>Add judges, change the times and set the judges' PIN.</p><a class="go q" href="admin.html">Manage</a></section>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="portal.js"></script>
+<script src="home.js"></script>
+</body>
+</html>
