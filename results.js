@@ -21,7 +21,7 @@ function route() {
   if (rep) getBoard().then((ok) => { if (ok && openId === rep[1]) $("scorethis").hidden = !student(openId) || scores.locked; }).catch(() => {});
 }
 function signOut(text = "") {
-  latest++; forget(); closeForm(); board = scores = null; $("rows").replaceChildren(); $("board").hidden = true;
+  latest++; forget(); closeForm(); board = scores = null; $("rows").replaceChildren(); $("podium").replaceChildren(); $("board").hidden = true;
   show(""); history.replaceState(null, "", location.pathname); $("view").hidden = true; $("in").hidden = false; $("msg").textContent = text;
 }
 const note = (t) => { $("note").textContent = t; $("note").hidden = !t; };
@@ -54,7 +54,7 @@ async function getBoard() {   // the students and AI marks, then the newest judg
 }
 async function openBoard() {
   const n = ++latest; show("");
-  if (boardList !== $("list").value) { $("rows").replaceChildren(); note("Loading..."); }
+  if (boardList !== $("list").value) { $("rows").replaceChildren(); $("podbox").hidden = true; note("Loading..."); }
   try {
     const ok = await getBoard(); if (n !== latest) return;
     note(ok ? "" : "Judge scoring is not ready for this list. Run the judge again."); if (ok) draw(); else $("board").hidden = true;
@@ -72,6 +72,11 @@ function draw() {
   };
   const head = (t) => { const tr = el("tr", "", "sep"), d = el("td", t); d.colSpan = 8; tr.append(d); return tr; };
   $("rows").replaceChildren(...judged.map((e, i) => row(e, i + 1)), ...(rest.length ? [head(`Not scored by a judge yet (${rest.length})`), ...rest.map((e) => row(e, "-"))] : []), ...(late.length ? [head(`Late, not ranked (${late.length})`), ...late.map((e) => row(e, "-"))] : []));
+  $("podbox").hidden = !judged.length; $("podhead").textContent = scores.locked ? "Final top 3" : "Top 3 so far";
+  $("podium").replaceChildren(...judged.slice(0, 3).map((e, i) => {
+    const li = el("li"), b = el("button", e.name), m = el("span", i + 1, "medal"); m.setAttribute("aria-hidden", "true"); b.addEventListener("click", () => openForm(e.id));
+    li.append(m, b, el("div", num(f[e.id].score), "step")); return li;
+  }));
   $("state").textContent = scores.locked ? "The scores are locked. This is the final result." : "";
   $("lock").hidden = scores.role === "judge"; $("lock").textContent = scores.locked ? "Unlock scores" : "Lock scores";
 }

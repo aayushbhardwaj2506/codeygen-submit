@@ -3,31 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jzVnsBnW51BDfjNFOruzNZPoxK+tAsRCw0dXcyThmMs=' 'sha256-BidkQMBka2v4BwUg+1E1r8Gi9xErbLZY3o+RZ5NYDxY='; style-src 'unsafe-inline'; img-src data:; connect-src https:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jzVnsBnW51BDfjNFOruzNZPoxK+tAsRCw0dXcyThmMs=' 'sha256-BidkQMBka2v4BwUg+1E1r8Gi9xErbLZY3o+RZ5NYDxY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Results for judges</title>
+<link rel="icon" href="logo.webp">
+<link rel="stylesheet" href="style.css">
 <style>
-:root{--ink:#1c2230;--mut:#5d6577;--line:#8a92a3;--bg:#f6f7f9;--card:#fff;--acc:#2457d6;--bad:#a32020;--ok:#17683a}
-@media(prefers-color-scheme:dark){:root{--ink:#e8ebf2;--mut:#a0a8ba;--line:#667085;--bg:#141821;--card:#1c212c;--acc:#7fa4ff;--bad:#ff9a9a;--ok:#7fd6a2}}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:560px;margin:auto;padding:32px 20px 64px}h1{margin:0 0 4px;font-size:1.8rem;line-height:1.2}p{margin:8px 0}.mut{color:var(--mut)}
-form{display:grid;gap:18px;margin-top:24px}label{display:grid;gap:4px;font-weight:600}small{font-weight:400;color:var(--mut)}
-input{font:inherit;width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
-button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:6px;background:#2457d6;color:#fff;cursor:pointer}button:disabled{opacity:.6;cursor:wait}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}a{color:var(--acc)}#msg{color:var(--bad);font-weight:600}#done h2{color:var(--ok);margin:24px 0 4px}#done p{overflow-wrap:anywhere}
-#in{max-width:560px}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}
-nav button{padding:8px 14px}nav button.q{background:none;color:var(--ink);border:1px solid var(--line)}nav button[aria-current=page]{background:#2457d6;color:#fff;border-color:#2457d6}select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+nav button{padding:8px 14px}nav button[aria-current=page]{background:var(--btn) border-box;color:#fff;border-color:transparent}nav select{width:auto;padding:8px}nav img{width:38px;height:38px;border-radius:9px}
 nav .mut{margin-left:auto;font-size:.88rem}#view{display:flex;flex-direction:column;height:100dvh}iframe{flex:1;width:100%;border:0}#note{padding:0 16px}
-#board{flex:1;overflow:auto;padding:20px 16px 48px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.q{background:none;color:var(--ink);border:1px solid var(--line)}.bad{color:var(--bad);font-weight:600}.good{color:var(--ok);font-weight:600}
-.inline{display:flex;gap:8px;align-items:center;font-weight:400}.inline input{width:auto}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;background:var(--card)}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.n{text-align:right;font-variant-numeric:tabular-nums}td button{padding:6px 14px}.sep td{font-weight:600;background:var(--bg);padding-top:20px}
-.noai .ai{display:none}dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:92dvh;padding:20px}dialog::backdrop{background:#0009}dialog h2{margin:0}dialog form{margin:0;gap:14px}dialog p,dialog ul{margin:0}fieldset{border:1px solid var(--line);border-radius:6px;display:flex;gap:18px;flex-wrap:wrap}
-textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}#cats label{grid-template-columns:1fr 92px 62px;align-items:center;gap:10px;font-weight:400;margin:8px 0}#cats input{padding:8px}.foot{position:sticky;bottom:-20px;background:var(--bg);margin:0;padding:12px 0 20px}#site{margin-right:14px}@media(max-width:600px){#board th,#board td{padding:8px 6px}td button{padding:6px 10px}}#olist{padding-left:18px}#olist button{padding:2px 10px;margin-left:8px}
+#board{flex:1;overflow:auto;padding:20px 16px 48px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.inline{display:flex;gap:8px;align-items:center;font-weight:400}.inline input{width:auto}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;background:var(--card)}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.n{text-align:right;font-variant-numeric:tabular-nums}td button{padding:6px 14px}.sep td{font-weight:600;background:#0d0d12;padding-top:20px}
+.noai .ai{display:none}dialog{border:1px solid var(--line);border-radius:10px;background:#101016;color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:92dvh;padding:20px}dialog::backdrop{background:#0009}dialog h2{margin:0}dialog form{margin:0;gap:14px}dialog p,dialog ul{margin:0}fieldset{border:1px solid var(--line);border-radius:6px;display:flex;gap:18px;flex-wrap:wrap}
+#cats label{grid-template-columns:1fr 92px 62px;align-items:center;gap:10px;font-weight:400;margin:8px 0}#cats input{padding:8px}.foot{position:sticky;bottom:-20px;background:#101016;margin:0;padding:12px 0 20px}#site{margin-right:14px}@media(max-width:600px){#board #podium button{font-size:.8rem}#board th,#board td{padding:8px 6px}td button{padding:6px 10px}}#olist{padding-left:18px}#olist button{padding:2px 10px;margin-left:8px}
+#podium{display:flex;align-items:end;justify-content:center;gap:10px;list-style:none;margin:22px auto;padding:0;max-width:640px;text-align:center}#podium li{flex:1 1 0;min-width:0;order:2}#podium li:nth-child(2){order:1}#podium li:nth-child(3){order:3}
+#podium b,#podium button{display:block;width:100%;overflow-wrap:anywhere}#podium button{background:none;border:0;padding:6px 2px;font-size:.98rem;line-height:1.25;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.medal{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 4px;border-radius:50%;border:3px solid var(--m);color:var(--m);font:700 1.2rem "Space Grotesk",sans-serif;background:#0d0d12;box-shadow:0 0 20px color-mix(in srgb,var(--m) 40%,transparent)}
+.step{font:700 1.7rem "Space Grotesk",sans-serif;padding-top:14px;border-radius:12px 12px 0 0;border-top:2px solid var(--m);background:linear-gradient(color-mix(in srgb,var(--m) 32%,transparent),transparent);height:var(--h)}
+#podium li:nth-child(1){--m:var(--gold);--h:128px}#podium li:nth-child(2){--m:var(--silver);--h:96px}#podium li:nth-child(3){--m:var(--bronze);--h:74px}
 </style>
 </head>
 <body>
 <main id="in">
-  <p class="mut">CODE{Y}GEN - Build Your Own Portfolio</p>
+  <div class="brand"><img src="logo.webp" alt="" width="52" height="52"><div>CODE<span class="y">{Y}</span>GEN<small>Build Your Own Portfolio</small></div></div>
   <h1>Results for judges</h1>
   <p>Scores and reports are private. Please don't share screenshots, your code or your link.</p>
   <form id="f">
@@ -38,6 +36,7 @@ textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);borde
 </main>
 <div id="view" hidden>
   <nav aria-label="Results">
+    <img src="logo.webp" alt="Code Y Gen" width="38" height="38">
     <button class="q" data-page="board">Final scores</button>
     <button class="q" data-page="leaderboard.html">AI leaderboard</button>
     <button class="q" data-page="statistics.html">Statistics</button>
@@ -52,6 +51,7 @@ textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);borde
     <h1>Final scores</h1>
     <p>The judges' average is the final score. Students without a judge's score are listed below by their AI score. To keep it fair, every judge should score the same students, starting with the top 20.</p>
     <p id="state" class="good"></p>
+    <div id="podbox" hidden><h2 id="podhead"></h2><ol id="podium"></ol></div>
     <div class="row"><label class="inline"><input type="checkbox" id="showai" checked> Show AI scores</label><button class="q" id="lock" hidden></button></div>
     <div class="wrap"><table><thead><tr><th>#</th><th>Student</th><th></th><th class="n">Final</th><th class="n">Judges</th><th class="n">Your score</th><th class="n ai">AI score</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
   </section>
