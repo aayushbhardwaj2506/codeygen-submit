@@ -51,11 +51,11 @@ nav .mut{margin-left:auto;text-align:right;font-size:.88rem}#view{display:flex;f
   <p id="note" role="status" hidden></p>
   <section id="board" hidden>
     <h1>Final scores</h1>
-    <p>The judges' average is the final score. To keep it fair, every judge should score the same students, starting with the top 20.</p>
+    <p>Every student starts with the AI score. Click <b>Change</b> wherever you disagree: the judges' score then replaces it. If several judges score a student, their average counts.</p>
     <p id="state" class="good"></p>
     <div id="podbox" hidden><h2 id="podhead"></h2><ol id="podium"></ol></div>
     <div class="row"><input type="search" id="find" placeholder="Find a student" aria-label="Find a student" autocomplete="off"><label class="inline"><input type="checkbox" id="showai" checked> Show AI scores</label><button class="q" id="lock" hidden></button><a href="leaderboard.html" target="_blank" rel="noopener">Public top 10</a></div>
-    <div class="wrap"><table><thead><tr><th>#</th><th>Student</th><th></th><th class="n">Final</th><th class="n">Judges</th><th class="n">Your score</th><th class="n ai">AI score</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="wrap"><table><thead><tr><th>#</th><th>Student</th><th></th><th class="n">Final</th><th class="n">Scored by</th><th class="n">Your score</th><th class="n ai">AI score</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
   </section>
   <iframe id="page" title="Results" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
 </div>

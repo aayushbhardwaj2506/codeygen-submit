@@ -62,25 +62,27 @@ async function openBoard() {
   } catch { if (n === latest) note("The scores could not be loaded. Check your internet and reload."); }
 }
 function draw() {
-  const f = scores.final, by = (a, b) => (f[b.id]?.score ?? -1) - (f[a.id]?.score ?? -1) || (b.total ?? -1) - (a.total ?? -1);
-  const late = board.entries.filter((e) => e.status === "Late").sort(by), on = board.entries.filter((e) => e.status !== "Late"), judged = on.filter((e) => f[e.id]).sort(by), rest = on.filter((e) => !f[e.id]).sort(by);
+  const f = scores.final, last = (e) => f[e.id]?.score ?? e.total;   // the AI score counts until a judge gives one
+  const by = (a, b) => (last(b) ?? -1) - (last(a) ?? -1) || (b.total ?? -1) - (a.total ?? -1);
+  const shown = (e, tag, cls) => { const x = el(tag, "", cls); x.append(el("span", num(last(e)), f[e.id] ? "" : "ai")); return x; };
+  const late = board.entries.filter((e) => e.status === "Late").sort(by), on = board.entries.filter((e) => e.status !== "Late"), ranked = on.filter((e) => last(e) != null).sort(by), rest = on.filter((e) => last(e) == null);
   const row = (e, place) => {
-    const tr = el("tr"), name = el("td"), a = el("a", e.name), act = el("td"), b = el("button", scores.locked ? "View" : scores.mine[e.id] ? "Edit" : "Score", "q");
+    const tr = el("tr"), name = el("td"), a = el("a", e.name), act = el("td"), b = el("button", scores.locked ? "View" : scores.mine[e.id] ? "Edit" : last(e) == null ? "Score" : "Change", "q");
     a.href = "#"; a.addEventListener("click", (ev) => { ev.preventDefault(); openForm(e.id); }); name.append(a);
     b.setAttribute("aria-label", `${b.textContent} ${e.name}`); b.addEventListener("click", () => openForm(e.id)); act.append(b);
-    tr.append(el("td", place), name, act, el("td", num(f[e.id]?.score), "n"), el("td", f[e.id]?.judges ?? "0", "n"), el("td", num(scores.mine[e.id]?.total), "n"), el("td", num(e.total), "n ai"), el("td"));
-    ["Final", "Judges", "Yours", "AI"].forEach((t, i) => { tr.children[i + 3].dataset.l = t; });
+    tr.append(el("td", place), name, act, shown(e, "td", "n"), el("td", !f[e.id] ? (e.total == null ? "" : "AI") : f[e.id].judges + (f[e.id].judges === 1 ? " judge" : " judges"), "n"), el("td", num(scores.mine[e.id]?.total), "n"), el("td", num(e.total), "n ai"), el("td"));
+    ["Final", "Scored by", "Yours", "AI"].forEach((t, i) => { tr.children[i + 3].dataset.l = t; });
     tr.children[7].append(el("span", e.status, "pill " + ({ Clear: "ok", "Check first": "warn" }[e.status] || "")));
-    if (f[e.id]) { const m = el("div", "", "meter"), i = el("i"); i.style.width = f[e.id].score + "%"; m.append(i); name.append(m); }
+    if (last(e) != null) { const m = el("div", "", f[e.id] ? "meter" : "meter ai"), i = el("i"); i.style.width = last(e) + "%"; m.append(i); name.append(m); }
     tr.dataset.name = e.name.toLowerCase();
     tr.children[3].style.fontWeight = 700; return tr;
   };
   const head = (t) => { const tr = el("tr", "", "sep"), d = el("td", t); d.colSpan = 8; tr.append(d); return tr; };
-  $("rows").replaceChildren(...judged.map((e, i) => row(e, i + 1)), ...(rest.length ? [head(`Not scored by a judge yet, in AI order (${rest.length})`), ...rest.map((e) => row(e, "-"))] : []), ...(late.length ? [head(`Late, not ranked (${late.length})`), ...late.map((e) => row(e, "-"))] : []));
-  find(); $("podbox").hidden = !judged.length; $("podhead").textContent = scores.locked ? "Final top 3" : "Top 3 so far";
-  $("podium").replaceChildren(...judged.slice(0, 3).map((e, i) => {
+  $("rows").replaceChildren(...ranked.map((e, i) => row(e, i + 1)), ...(rest.length ? [head(`Not opened by the AI, needs a judge's score (${rest.length})`), ...rest.map((e) => row(e, "-"))] : []), ...(late.length ? [head(`Late, not ranked (${late.length})`), ...late.map((e) => row(e, "-"))] : []));
+  find(); $("podbox").hidden = !ranked.length; $("podhead").textContent = scores.locked ? "Final top 3" : "Top 3 so far";
+  $("podium").replaceChildren(...ranked.slice(0, 3).map((e, i) => {
     const li = el("li"), b = el("button", e.name), m = el("span", i + 1, "medal"); m.setAttribute("aria-hidden", "true"); b.addEventListener("click", () => openForm(e.id));
-    li.append(m, b, el("div", num(f[e.id].score), "step")); return li;
+    li.append(m, b, shown(e, "div", "step")); return li;
   }));
   $("state").textContent = scores.locked ? "The scores are locked. This is the final result." : "";
   $("lock").hidden = scores.role === "judge"; $("lock").textContent = scores.locked ? "Unlock scores" : "Lock scores";
@@ -113,6 +115,7 @@ function openForm(id) {
     l.append(el("span", `${c.name} (out of ${c.points})`), i, el("small", e.marks[c.id] == null ? "" : "AI " + num(e.marks[c.id]), "ai")); return l;
   }));
   if (m) { f.comment.value = m.comment; if (m.marks) f.way.value = "parts"; else f.total.value = num(m.total); }
+  else if ($("showai").checked) f.total.value = num(e.total);   // start from the AI score and adjust it
   const all = (scores.all || []).filter((x) => x.entry === id); $("others").hidden = !all.length;
   $("olist").replaceChildren(...all.map((x) => {
     const li = el("li", `${x.name}: ${num(x.total)}${x.marks ? " (by category)" : ""}${x.comment ? " - " + x.comment : ""}`);
