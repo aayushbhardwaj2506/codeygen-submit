@@ -1,5 +1,6 @@
 const NAMES = { submissions: "Final results", practice: "Practice run", demo: "Demo" };
 let latest = 0;
+const stamp = (t) => new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 const PAGE = /^board$|^(leaderboard|statistics|reports\/[\w-]+)\.html$/;
 function show(html) {   // a fresh frame each time, so refresh and Back behave
   const old = $("page"), frame = old.cloneNode(false);
@@ -35,7 +36,7 @@ async function load(name) {
     if (r.error === "login") return signOut("Please sign in again.");
     if (r.error) return note(r.error);
     note(""); show(r.html);
-    $("upd").textContent = "Updated " + new Date(r.updated).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST";
+    $("upd").textContent = "Updated " + stamp(r.updated);
   } catch { if (n === latest) note("This could not be loaded. Check your internet and try again."); }
 }
 // ---- Judges' scores ----
@@ -49,7 +50,7 @@ async function getBoard() {   // the students and AI marks, then the newest judg
   if (b.error === "login" || s.error === "login") { signOut("Please sign in again."); return false; }
   if (list !== $("list").value) return false;   // another list was chosen meanwhile
   board = b.error ? null : JSON.parse(b.html); scores = s; boardList = list;
-  if (board) $("upd").textContent = "AI scores from " + new Date(b.updated).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST";
+  if (board) $("upd").textContent = "AI scores: " + stamp(b.updated);
   return !!board;
 }
 async function openBoard() {
@@ -67,12 +68,16 @@ function draw() {
     const tr = el("tr"), name = el("td"), a = el("a", e.name), act = el("td"), b = el("button", scores.locked ? "View" : scores.mine[e.id] ? "Edit" : "Score", "q");
     a.href = "#"; a.addEventListener("click", (ev) => { ev.preventDefault(); openForm(e.id); }); name.append(a);
     b.setAttribute("aria-label", `${b.textContent} ${e.name}`); b.addEventListener("click", () => openForm(e.id)); act.append(b);
-    tr.append(el("td", place), name, act, el("td", num(f[e.id]?.score), "n"), el("td", f[e.id]?.judges ?? "0", "n"), el("td", num(scores.mine[e.id]?.total), "n"), el("td", num(e.total), "n ai"), el("td", e.status));
+    tr.append(el("td", place), name, act, el("td", num(f[e.id]?.score), "n"), el("td", f[e.id]?.judges ?? "0", "n"), el("td", num(scores.mine[e.id]?.total), "n"), el("td", num(e.total), "n ai"), el("td"));
+    ["Final", "Judges", "Yours", "AI"].forEach((t, i) => { tr.children[i + 3].dataset.l = t; });
+    tr.children[7].append(el("span", e.status, "pill " + ({ Clear: "ok", "Check first": "warn" }[e.status] || "")));
+    if (f[e.id]) { const m = el("div", "", "meter"), i = el("i"); i.style.width = f[e.id].score + "%"; m.append(i); name.append(m); }
+    tr.dataset.name = e.name.toLowerCase();
     tr.children[3].style.fontWeight = 700; return tr;
   };
   const head = (t) => { const tr = el("tr", "", "sep"), d = el("td", t); d.colSpan = 8; tr.append(d); return tr; };
-  $("rows").replaceChildren(...judged.map((e, i) => row(e, i + 1)), ...(rest.length ? [head(`Not scored by a judge yet (${rest.length})`), ...rest.map((e) => row(e, "-"))] : []), ...(late.length ? [head(`Late, not ranked (${late.length})`), ...late.map((e) => row(e, "-"))] : []));
-  $("podbox").hidden = !judged.length; $("podhead").textContent = scores.locked ? "Final top 3" : "Top 3 so far";
+  $("rows").replaceChildren(...judged.map((e, i) => row(e, i + 1)), ...(rest.length ? [head(`Not scored by a judge yet, in AI order (${rest.length})`), ...rest.map((e) => row(e, "-"))] : []), ...(late.length ? [head(`Late, not ranked (${late.length})`), ...late.map((e) => row(e, "-"))] : []));
+  find(); $("podbox").hidden = !judged.length; $("podhead").textContent = scores.locked ? "Final top 3" : "Top 3 so far";
   $("podium").replaceChildren(...judged.slice(0, 3).map((e, i) => {
     const li = el("li"), b = el("button", e.name), m = el("span", i + 1, "medal"); m.setAttribute("aria-hidden", "true"); b.addEventListener("click", () => openForm(e.id));
     li.append(m, b, el("div", num(f[e.id].score), "step")); return li;
@@ -80,6 +85,11 @@ function draw() {
   $("state").textContent = scores.locked ? "The scores are locked. This is the final result." : "";
   $("lock").hidden = scores.role === "judge"; $("lock").textContent = scores.locked ? "Unlock scores" : "Lock scores";
 }
+function find() {   // hides the rows that do not match
+  const q = $("find").value.trim().toLowerCase();
+  for (const tr of $("rows").children) tr.hidden = !!q && !(tr.dataset.name || "").includes(q);
+}
+$("find").addEventListener("input", find);
 const inputs = () => [...$("cats").querySelectorAll("input")];
 function sum() {   // blank categories keep the AI marks
   const e = student(editing); let t = 0;
