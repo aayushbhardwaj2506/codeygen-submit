@@ -19,6 +19,10 @@ button{font:inherit;font-weight:600;padding:12px 18px;border:0;border-radius:6px
 #in{max-width:560px}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}
 nav button{padding:8px 14px}nav button.q{background:none;color:var(--ink);border:1px solid var(--line)}nav button[aria-current=page]{background:#2457d6;color:#fff;border-color:#2457d6}select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 nav .mut{margin-left:auto;font-size:.88rem}#view{display:flex;flex-direction:column;height:100dvh}iframe{flex:1;width:100%;border:0}#note{padding:0 16px}
+#board{flex:1;overflow:auto;padding:20px 16px 48px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.q{background:none;color:var(--ink);border:1px solid var(--line)}.bad{color:var(--bad);font-weight:600}.good{color:var(--ok);font-weight:600}
+.inline{display:flex;gap:8px;align-items:center;font-weight:400}.inline input{width:auto}.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px;background:var(--card)}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.n{text-align:right;font-variant-numeric:tabular-nums}td button{padding:6px 14px}.sep td{font-weight:600;background:var(--bg);padding-top:20px}
+.noai .ai{display:none}dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:92dvh;padding:20px}dialog::backdrop{background:#0009}dialog h2{margin:0}dialog form{margin:0;gap:14px}dialog p,dialog ul{margin:0}fieldset{border:1px solid var(--line);border-radius:6px;display:flex;gap:18px;flex-wrap:wrap}
+textarea{font:inherit;width:100%;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}#cats label{grid-template-columns:1fr 92px 62px;align-items:center;gap:10px;font-weight:400;margin:8px 0}#cats input{padding:8px}.foot{position:sticky;bottom:-20px;background:var(--bg);margin:0;padding:12px 0 20px}#site{margin-right:14px}@media(max-width:600px){#board th,#board td{padding:8px 6px}td button{padding:6px 10px}}#olist{padding-left:18px}#olist button{padding:2px 10px;margin-left:8px}
 </style>
 </head>
 <body>
@@ -34,16 +38,42 @@ nav .mut{margin-left:auto;font-size:.88rem}#view{display:flex;flex-direction:col
 </main>
 <div id="view" hidden>
   <nav aria-label="Results">
-    <button class="q" data-page="leaderboard.html">Leaderboard</button>
+    <button class="q" data-page="board">Final scores</button>
+    <button class="q" data-page="leaderboard.html">AI leaderboard</button>
     <button class="q" data-page="statistics.html">Statistics</button>
     <select id="list" aria-label="Participant list"></select>
+    <button id="scorethis" hidden>Score this student</button>
     <a id="manage" href="admin.html" hidden>Manage</a>
     <button class="q" id="out">Sign out</button>
     <span class="mut" id="upd"></span>
   </nav>
   <p id="note" role="status" hidden></p>
+  <section id="board" hidden>
+    <h1>Final scores</h1>
+    <p>The judges' average is the final score. Students without a judge's score are listed below by their AI score. To keep it fair, every judge should score the same students, starting with the top 20.</p>
+    <p id="state" class="good"></p>
+    <div class="row"><label class="inline"><input type="checkbox" id="showai" checked> Show AI scores</label><button class="q" id="lock" hidden></button></div>
+    <div class="wrap"><table><thead><tr><th>#</th><th>Student</th><th></th><th class="n">Final</th><th class="n">Judges</th><th class="n">Your score</th><th class="n ai">AI score</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
   <iframe id="page" title="Results" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
 </div>
+<dialog id="dlg" aria-labelledby="who">
+  <form id="sf" novalidate>
+    <h2 id="who"></h2>
+    <p><a id="site" target="_blank" rel="noreferrer">Open the site</a> <a href="#" id="report">Read the AI report</a></p>
+    <ul id="notes"></ul>
+    <fieldset><legend>How do you want to score?</legend>
+      <label class="inline"><input type="radio" name="way" value="total" checked> One total</label>
+      <label class="inline"><input type="radio" name="way" value="parts"> By category</label>
+    </fieldset>
+    <label id="totalbox">Your total out of 100<input name="total" type="number" min="0" max="100" step="0.1" inputmode="decimal"></label>
+    <div id="parts" hidden><p class="mut" id="hint"></p><div id="cats"></div><p>Your total: <b id="sum"></b></p></div>
+    <label>Comment (optional)<textarea name="comment" rows="2" maxlength="1000"></textarea></label>
+    <div id="smsg" class="bad" role="alert"></div>
+    <div class="row foot"><button id="save">Save score</button><button type="button" class="q" id="clear">Remove my score</button><button type="button" class="q" id="close">Close</button></div>
+    <div id="others" hidden><h3>All judges</h3><ul id="olist"></ul></div>
+  </form>
+</dialog>
 <script src="config.js"></script>
 <script src="portal.js"></script>
 <script src="results.js"></script>

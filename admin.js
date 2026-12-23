@@ -25,7 +25,7 @@ async function people() {
     s.textContent = `${ROLE[p.role]}, ${p.last_login ? "last signed in " + show(p.last_login) : "not signed in yet"}`; d.append(p.name, s); li.append(d);
     if (owner || p.role === "judge") li.append(
       button("New link", async () => { if (confirm(`Make a new link for ${p.name}? Their old one stops working.`)) invite(await ask("portal_change", { p_id: p.id, p_remove: false }, "pmsg")); }),
-      button("Remove", async () => { if (confirm(`Remove ${p.name}? They lose access at once.`) && await ask("portal_change", { p_id: p.id, p_remove: true }, "pmsg")) { $("new").hidden = true; await people(); } }));
+      button("Remove", async () => { if (confirm(`Remove ${p.name}? They lose access at once. Scores they already gave stay.`) && await ask("portal_change", { p_id: p.id, p_remove: true }, "pmsg")) { $("new").hidden = true; await people(); } }));
     return li;
   }));
   if (!r.people.length) { const li = document.createElement("li"); li.textContent = "Nobody added yet."; $("people").append(li); }
