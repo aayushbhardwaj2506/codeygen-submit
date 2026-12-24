@@ -12,11 +12,12 @@
 .tabs,.tools{display:flex;gap:8px;align-items:center}.tools{flex:1}nav{display:flex;gap:8px 14px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}
 nav button{padding:8px 14px}nav button[aria-current=page]{background:var(--btn) border-box;color:#fff;border-color:transparent}nav select{width:auto;padding:8px}nav>a{display:flex}nav img{width:38px;height:38px;border-radius:9px}
 nav .mut{margin-left:auto;text-align:right;font-size:.88rem}#view{display:flex;flex-direction:column;height:100dvh}iframe{flex:1;width:100%;border:0}#note{padding:0 16px}
-#board{flex:1;overflow:auto;padding:24px max(16px,calc(50vw - 560px)) 48px}#find{width:auto;flex:0 1 240px;padding:9px 12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#board,#live{flex:1;overflow:auto;padding:24px max(16px,calc(50vw - 560px)) 48px}#subs{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--card)}#subs:empty{display:none}#subs li{display:grid;grid-template-columns:minmax(0,1fr) 190px auto auto;gap:6px 22px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#subs li[hidden]{display:none}#subs li:last-child{border:0}#subs small{display:block}@media(max-width:760px){#subs li{grid-template-columns:1fr auto auto}#subs li>:first-child{grid-column:1/-1}.tabs{flex-wrap:wrap}}
+#livefind,#find{width:auto;flex:0 1 240px;padding:9px 12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .inline{display:flex;gap:8px;align-items:center;font-weight:400}.inline input{width:auto}.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}table{border-collapse:collapse;width:100%}tbody tr:last-child td{border-bottom:0}tbody tr:not(.sep):hover{background:#ffffff08}td a{font-weight:600}thead th{font-size:.86rem;color:var(--mut)}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.n{text-align:right;font-variant-numeric:tabular-nums}td button{padding:6px 14px}.sep td{font-weight:600;background:#0d0d12;padding-top:20px}
 .pill{display:inline-block;padding:2px 10px;border-radius:99px;border:1px solid var(--edge);font-size:.82rem;white-space:nowrap}.pill.warn{color:#fbbf24;border-color:#fbbf2480}.pill.ok{color:var(--ok);border-color:#4ade8070}
 @media(max-width:760px){nav{flex-direction:column;align-items:stretch;padding:10px 12px;gap:8px}nav>a{display:none}.tabs button{flex:1 1 auto;padding:9px 4px;font-size:.88rem}.tools{flex-wrap:wrap}.tools button,.tools select{padding:6px 10px;font-size:.88rem}nav .mut{font-size:.78rem}
-#find{flex:1 1 100%}thead{display:none}table,tbody{display:block}tbody tr{display:grid;grid-template-columns:30px repeat(4,1fr);gap:4px 6px;padding:12px;border-bottom:1px solid var(--line)}tbody tr:last-child{border:0}#board tbody td{display:block;padding:0;border:0;text-align:left}tbody td:nth-child(1){grid-row:1/4;font-weight:700}tbody td:nth-child(2){grid-column:2/5}tbody td:nth-child(3){grid-column:5;text-align:right!important}tbody td:nth-child(n+4){margin-top:6px}tbody td:nth-child(4){grid-column:2;grid-row:2}tbody td:nth-child(5){grid-column:3;grid-row:2}tbody td:last-child{grid-column:4/-1;grid-row:2;text-align:right!important}tbody td[data-l]::before{content:attr(data-l);display:block;font-size:.78rem;font-weight:400;color:var(--mut)}#board .sep{display:block;padding:12px}#board .sep td{background:none}}
+#find,#livefind{flex:1 1 100%}thead{display:none}table,tbody{display:block}tbody tr{display:grid;grid-template-columns:30px repeat(4,1fr);gap:4px 6px;padding:12px;border-bottom:1px solid var(--line)}tbody tr:last-child{border:0}#board tbody td{display:block;padding:0;border:0;text-align:left}tbody td:nth-child(1){grid-row:1/4;font-weight:700}tbody td:nth-child(2){grid-column:2/5}tbody td:nth-child(3){grid-column:5;text-align:right!important}tbody td:nth-child(n+4){margin-top:6px}tbody td:nth-child(4){grid-column:2;grid-row:2}tbody td:nth-child(5){grid-column:3;grid-row:2}tbody td:last-child{grid-column:4/-1;grid-row:2;text-align:right!important}tbody td[data-l]::before{content:attr(data-l);display:block;font-size:.78rem;font-weight:400;color:var(--mut)}#board .sep{display:block;padding:12px}#board .sep td{background:none}}
 .noai .ai{display:none!important}dialog{border:1px solid var(--line);border-radius:18px;background:#101016;color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:92dvh;padding:20px}dialog::backdrop{background:#0009}dialog h2{margin:0}dialog form{margin:0;gap:14px}dialog p,dialog ul{margin:0}fieldset{border:1px solid var(--line);border-radius:6px;display:flex;gap:18px;flex-wrap:wrap}
 #cats label{grid-template-columns:1fr 92px 62px;align-items:center;gap:10px;font-weight:400;margin:8px 0}#cats input{padding:8px}.foot{position:sticky;bottom:-20px;background:#101016;margin:0;padding:12px 0 20px}#site{margin-right:14px}@media(max-width:600px){}#olist{padding-left:18px}#olist button{padding:2px 10px;margin-left:8px}
 </style>
@@ -37,6 +38,7 @@ nav .mut{margin-left:auto;text-align:right;font-size:.88rem}#view{display:flex;f
   <nav aria-label="Results">
     <a href="home.html"><img src="logo.webp" alt="Home" width="38" height="38"></a>
     <div class="tabs">
+    <button class="q" data-page="live">Submissions</button>
     <button class="q" data-page="board">Final scores</button>
     <button class="q" data-page="leaderboard.html">AI leaderboard</button>
     <button class="q" data-page="statistics.html">Statistics</button>
@@ -57,6 +59,12 @@ nav .mut{margin-left:auto;text-align:right;font-size:.88rem}#view{display:flex;f
     <div id="podbox" hidden><h2 id="podhead"></h2><ol id="podium"></ol></div>
     <div class="row"><input type="search" id="find" placeholder="Find a student" aria-label="Find a student" autocomplete="off"><label class="inline"><input type="checkbox" id="showai" checked> Show AI scores</label><button class="q" id="lock" hidden></button><a href="leaderboard.html" target="_blank" rel="noopener">Public top 10</a></div>
     <div class="wrap"><table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table></div>
+  </section>
+  <section id="live" hidden>
+    <h1>Submissions so far: <span id="count">0</span></h1>
+    <p>New entries appear here by themselves. This list is only for viewing: scoring opens in Final scores after the AI judge has run.</p>
+    <div class="row"><input type="search" id="livefind" placeholder="Find a student" aria-label="Find a submission" autocomplete="off"><span class="mut" id="liveupd" role="status"></span></div>
+    <ul id="subs"></ul>
   </section>
   <iframe id="page" title="Results" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
 </div>

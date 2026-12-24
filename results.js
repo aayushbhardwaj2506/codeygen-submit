@@ -1,7 +1,7 @@
 const NAMES = { submissions: "Final results", practice: "Practice run", demo: "Demo" };
 let latest = 0;
 const stamp = (t) => new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
-const PAGE = /^board$|^(leaderboard|statistics|reports\/[\w-]+)\.html$/;
+const PAGE = /^(board|live)$|^(leaderboard|statistics|reports\/[\w-]+)\.html$/;
 function show(html) {   // a fresh frame each time, so refresh and Back behave
   const old = $("page"), frame = old.cloneNode(false);
   frame.srcdoc = html; old.replaceWith(frame);
@@ -10,19 +10,20 @@ function go(list, name) {   // the address remembers the page, so Back works
   const h = "#" + list + "/" + name;
   if (location.hash === h) route(); else location.hash = h;
 }
+const homePage = () => [...$("list").options].some((o) => o.value === "submissions") ? "board" : "live";   // before the real results: who has submitted so far
 function route() {
   if (!store.token || $("view").hidden || !$("list").options.length) return;
   const m = /^#(\w+)\/(.+)$/.exec(location.hash), known = m && [...$("list").options].some((o) => o.value === m[1]);
   if (known) $("list").value = m[1];
-  const page = known && PAGE.test(m[2]) ? m[2] : "board", rep = /^reports\/(.+)\.html$/.exec(page);
+  const page = known && PAGE.test(m[2]) ? m[2] : homePage(), rep = /^reports\/(.+)\.html$/.exec(page);
   openId = rep ? rep[1] : null; $("scorethis").hidden = true; closeForm();
   document.querySelectorAll("[data-page]").forEach((b) => b.dataset.page === page ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
-  $("board").hidden = page !== "board"; $("page").hidden = page === "board";
-  page === "board" ? openBoard() : load(page);
+  $("board").hidden = page !== "board"; $("live").hidden = page !== "live"; $("page").hidden = page === "board" || page === "live";
+  page === "board" ? openBoard() : page === "live" ? openLive() : load(page);
   if (rep) getBoard().then((ok) => { if (ok && openId === rep[1]) $("scorethis").hidden = !student(openId) || scores.locked; }).catch(() => {});
 }
 function signOut(text = "") {
-  latest++; forget(); closeForm(); board = scores = null; $("rows").replaceChildren(); $("podium").replaceChildren(); $("board").hidden = true;
+  latest++; forget(); closeForm(); board = scores = null; $("rows").replaceChildren(); $("podium").replaceChildren(); $("subs").replaceChildren(); $("live").hidden = $("board").hidden = true;
   show(""); history.replaceState(null, "", location.pathname); $("view").hidden = true; $("in").hidden = false; $("msg").textContent = text;
 }
 const note = (t) => { $("note").textContent = t; $("note").hidden = !t; };
@@ -39,6 +40,36 @@ async function load(name) {
     $("upd").textContent = "Updated " + stamp(r.updated);
   } catch { if (n === latest) note("This could not be loaded. Check your internet and try again."); }
 }
+// ---- Submissions so far (view only) ----
+async function openLive() {
+  const n = ++latest; show(""); note($("subs").children.length ? "" : "Loading...");
+  await drawLive(n);
+}
+async function drawLive(n) {
+  try {
+    const r = await call("portal_live", { p_token: store.token });
+    if (n !== latest || !store.token) return;   // something else was opened meanwhile
+    if (r.error) return signOut("Please sign in again.");
+    note(r.entries.length ? "" : "Nobody has submitted yet.");
+    $("count").textContent = r.entries.length;
+    $("liveupd").textContent = "Checked " + stamp(r.now);
+    $("subs").replaceChildren(...r.entries.map((e) => {
+      const li = el("li"), who = el("div"), at = el("span", stamp(e.at), "mut");
+      who.append(el("b", e.name), el("small", e.reg_no)); if (e.late) at.append(" ", el("span", "Late", "pill warn"));
+      li.append(who, at, ...[["Open site", e.url], ["Open repo", e.repo]].map(([t, u]) => {
+        const a = el("a", t); if (/^https?:\/\//i.test(u)) a.href = u; a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("aria-label", `${t} of ${e.name}`); return a;
+      }));
+      li.dataset.name = (e.name + " " + e.reg_no).toLowerCase(); return li;
+    }));
+    findLive();
+  } catch { if (n === latest) { note("The list could not be updated. It tries again by itself."); } }
+}
+function findLive() {
+  const q = $("livefind").value.trim().toLowerCase();
+  for (const li of $("subs").children) li.hidden = !!q && !li.dataset.name.includes(q);
+}
+$("livefind").addEventListener("input", findLive);
+setInterval(() => { if (!document.hidden && !$("view").hidden && !$("live").hidden) drawLive(latest); }, 30000);
 // ---- Judges' scores ----
 let board = null, scores = null, boardList = "", openId = null, editing = null, dirty = false;
 const el = (tag, text = "", cls = "") => { const x = document.createElement(tag); x.textContent = text; if (cls) x.className = cls; return x; };
