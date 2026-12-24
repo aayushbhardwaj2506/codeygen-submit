@@ -11,6 +11,7 @@
 main{max-width:1120px;padding-top:36px}h1{margin-bottom:16px}form{margin-top:0}#go{padding:15px;font-size:1.08rem}#clock{margin:26px 0}
 .steps{margin:30px 0;padding:0;list-style:none;counter-reset:s;border-top:1px solid var(--line)}.steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);counter-increment:s}.steps li::before{content:counter(s);color:var(--acc);font-weight:700}
 @media(min-width:860px){.cols{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}main{padding-top:56px}}@media(max-width:859px){.steps{display:none}#f,#done{margin-top:24px}}
+.both{margin:0;padding:12px 14px;border:1px solid var(--edge);border-radius:10px}#done .both{margin:16px 0}.both .go{display:block;margin-top:12px}
 #done{border-color:var(--ok)}#done h2{margin:0 0 6px;color:var(--ok);font-size:1.7rem}#done p{overflow-wrap:anywhere}
 </style>
 </head>
@@ -35,6 +36,7 @@ main{max-width:1120px;padding-top:36px}h1{margin-bottom:16px}form{margin-top:0}#
     <label>Registration number<input name="reg" required maxlength="20" autocapitalize="characters" autocomplete="off" placeholder="24BCE1234"></label>
     <label>Portfolio link<small>Open it in a private window first to check that it works.</small><input name="url" required maxlength="300" inputmode="url" autocapitalize="none" autocomplete="off" placeholder="https://username.github.io/portfolio/"></label>
     <label>GitHub repo link<small>The repo must be public.</small><input name="repo" required maxlength="300" inputmode="url" autocapitalize="none" autocomplete="off" placeholder="https://github.com/username/portfolio"></label>
+    <p class="both" hidden><b>Please submit in both places.</b> Submit here first, then send the same details in the <a target="_blank" rel="noopener">Google Form</a> as a backup.</p>
     <div id="msg" role="alert"></div>
     <p id="backup" hidden>Still not working? <a id="form" target="_blank" rel="noopener">Submit with the Google Form</a> instead.</p>
     <button id="go">Submit</button>
@@ -44,7 +46,8 @@ main{max-width:1120px;padding-top:36px}h1{margin-bottom:16px}form{margin-top:0}#
     <h2>Submitted</h2>
     <p id="what"></p>
     <p class="mut">Take a screenshot of this page as your proof.</p>
-    <button id="again" type="button">Change my entry</button>
+    <p class="both" hidden><b>One more step:</b> send the same details in the Google Form too, as a backup.<a class="go" target="_blank" rel="noopener">Open the Google Form</a></p>
+    <button id="again" class="q" type="button">Change my entry</button>
   </section>
   </div>
   </div>

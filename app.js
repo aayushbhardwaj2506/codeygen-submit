@@ -6,6 +6,8 @@ function fail(text, backup) {
   if (backup && /^https:\/\//.test(C.backupForm)) { $("form").href = C.backupForm; $("backup").hidden = false; }
 }
 
+if (/^https:\/\//.test(C.backupForm)) document.querySelectorAll(".both").forEach((p) => { p.querySelector("a").href = C.backupForm; p.hidden = false; });   // always shown once there is a form link
+
 async function showTimes() {
   try {
     const r = await fetch(C.url.replace(/\/+$/, "") + "/rest/v1/rpc/event_times", { method: "POST", headers: { apikey: C.key, "Content-Type": "application/json" }, body: "{}", signal: AbortSignal.timeout(15000) });
