@@ -1,4 +1,6 @@
-const NAMES = { submissions: "Final results", practice: "Practice run", demo: "Demo" };
+const NAMES = { submissions: "Final results", practice: "Practice run" };   // the demo list is not shown
+const NONE = "No results yet. Scores appear here after the AI judge has run.";
+let ready = false;   // true once the real results are in
 let latest = 0;
 const stamp = (t) => new Date(t).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
 const PAGE = /^(board|live)$|^(leaderboard|statistics|reports\/[\w-]+)\.html$/;
@@ -10,7 +12,7 @@ function go(list, name) {   // the address remembers the page, so Back works
   const h = "#" + list + "/" + name;
   if (location.hash === h) route(); else location.hash = h;
 }
-const homePage = () => [...$("list").options].some((o) => o.value === "submissions") ? "board" : "live";   // before the real results: who has submitted so far
+const homePage = () => ready ? "board" : "live";   // before the real results: who has submitted so far
 function route() {
   if (!store.token || $("view").hidden || !$("list").options.length) return;
   const m = /^#(\w+)\/(.+)$/.exec(location.hash), known = m && [...$("list").options].some((o) => o.value === m[1]);
@@ -35,7 +37,7 @@ async function load(name) {
     const r = await call("portal_results", { p_token: store.token, p_list: $("list").value, p_name: name });
     if (n !== latest) return;   // something else was opened meanwhile
     if (r.error === "login") return signOut("Please sign in again.");
-    if (r.error) return note(r.error);
+    if (r.error) return note(name.startsWith("reports/") ? r.error : NONE);
     note(""); show(r.html);
     $("upd").textContent = "Updated " + stamp(r.updated);
   } catch { if (n === latest) note("This could not be loaded. Check your internet and try again."); }
@@ -89,7 +91,7 @@ async function openBoard() {
   if (boardList !== $("list").value) { $("rows").replaceChildren(); $("podbox").hidden = true; note("Loading..."); }
   try {
     const ok = await getBoard(); if (n !== latest) return;
-    note(ok ? "" : "Judge scoring is not ready for this list. Run the judge again."); if (ok) draw(); else $("board").hidden = true;
+    note(ok ? "" : NONE); if (ok) draw(); else $("board").hidden = true;
   } catch { if (n === latest) note("The scores could not be loaded. Check your internet and reload."); }
 }
 function draw() {
@@ -208,10 +210,11 @@ setInterval(async () => {   // other judges' scores appear by themselves
 async function start() {
   const r = await call("portal_results", { p_token: store.token });
   if (r.error) return signOut("Please sign in again.");
-  const lists = Object.keys(NAMES).filter((k) => r.lists.some((x) => x.list === k));
+  const has = (k) => r.lists.some((x) => x.list === k), lists = Object.keys(NAMES).filter((k) => k === "submissions" || has(k));
+  ready = has("submissions"); $("list").hidden = lists.length < 2;
   $("list").replaceChildren(...lists.map((k) => new Option(NAMES[k], k)));
   $("manage").hidden = store.role === "judge"; $("in").hidden = true; $("view").hidden = false;
-  lists.length ? route() : note("No results yet. They appear here after the judge has run.");
+  route();
 }
 
 document.querySelectorAll("[data-page]").forEach((b) => b.addEventListener("click", () => go($("list").value, b.dataset.page)));
