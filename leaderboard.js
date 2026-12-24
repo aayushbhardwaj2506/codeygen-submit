@@ -18,7 +18,7 @@ function draw(d) {
   }));
   $("podium").hidden = !d.top.length; $("rest").hidden = d.top.length < 4; $("empty").hidden = !!d.top.length;
   $("live").hidden = !d.top.length; $("live").textContent = d.final ? "Final results" : "Live"; $("live").classList.toggle("final", d.final);
-  $("upd").textContent = !d.top.length ? "" : (d.final ? "" : "Judging is still going on, so places can change. ") + "Last change: " + new Date(d.updated).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) + " IST";
+  $("upd").textContent = d.top.length && !d.final ? "Judging is still going on, so places can change." : "";
 }
 async function refresh() {
   if (document.hidden) return;
